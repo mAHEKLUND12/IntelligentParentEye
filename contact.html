@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact</title>
+    <style>
+        .contact-card {
+            max-width: 400px;
+            margin: 0 auto;
+            padding: 20px;
+            border: 1px solid #bbcba5;
+            border-radius: 5px;
+        }
+
+        .contact-link {
+            display: block;
+            margin-bottom: 10px;
+            text-decoration: none;
+            color: #007bff;
+        }
+
+        .label {
+            font-weight: bold;
+        }
+        /* General Page Styling */
+body {
+    background-color: #c8e1a6;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+    color: #333;
+}
+
+/* The Main Contact Card */
+.contact-card {
+    background: #ffffff;
+    padding: 40px;
+    border-radius: 20px;
+    border: 1px solid rgb(181, 205, 145); /* Matching your previous boxes */
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
+    text-align: center;
+    max-width: 400px;
+    width: 90%;
+}
+
+/* Heading Styling */
+h2 {
+    margin-top: 0;
+    color: #567150;
+    font-size: 1.8rem;
+    text-transform: capitalize;
+}
+
+p {
+    color: #c3d3b3;
+    line-height: 1.5;
+    margin-bottom: 30px;
+}
+
+/* Interactive Contact Links */
+.contact-link {
+    display: block;
+    text-decoration: none;
+    color: #81a17e;
+    padding: 15px;
+    margin: 10px 0;
+    border-radius: 12px;
+    background: rgba(194, 223, 152, 0.1); /* Light tint of your green */
+    transition: all 0.3s ease;
+    font-weight: 500;
+}
+
+.contact-link:hover {
+    background: rgb(181, 205, 145);
+    color: white;
+    transform: translateY(-3px);
+    box-shadow: 0 5px 15px rgba(181, 205, 145, 0.4);
+}
+
+/* Utility Class for Labels */
+.label {
+    font-weight: bold;
+    display: block;
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    margin-bottom: 4px;
+    opacity: 0.7;
+}
+    </style>
+</head>
+<body>
+    <div class="contact-card">
+    <h2>Contact Us</h2>
+    <p>Please feel free to reach out with any questions or feedback.</p>
+
+    <a href="mailto:ghotki625@gmail.com" class="contact-link">
+        <span class="label">Email</span>
+        ghotki625@gmail.com
+    </a>
+
+    <a href="tel:+923163704858" class="contact-link">
+        <span class="label">Phone</span>
+        +92 316 3704858
+    </a>
+
+    <a href="https://github.com/mAHEKLUND12" target="_blank" class="contact-link">
+        <span class="label">GitHub</span>
+        mAHEKLUND12
+    </a>
+</div>
+    
+</body>
+</html>

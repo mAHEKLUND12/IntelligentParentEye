@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Projects | Portfolio</title>
+    <style>
+    body {
+        background-color: rgb(210, 234, 203);
+        font-family: 'Segoe UI', sans-serif;
+        margin: 0;
+        padding: 40px;
+    }
+
+    .projects-section {
+        max-width: 1100px;
+        margin: 0 auto;
+    }
+
+    h2 {
+        font-size: 42px;
+        color: rgb(54, 85, 54);
+        margin-bottom: 10px;
+    }
+
+    .subtitle {
+        color: rgb(70, 90, 75);
+        margin-bottom: 50px;
+        font-size: 18px;
+    }
+
+    .projects-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+        gap: 30px;
+    }
+
+    .project-card {
+        background: rgba(255, 255, 255, 0.6);
+        border: 2px solid rgb(181, 205, 145);
+        border-radius: 20px;
+        overflow: hidden;
+        transition: all 0.4s ease;
+        display: flex;
+        flex-direction: column;
+    }
+
+    .project-card:hover {
+        transform: translateY(-10px);
+        background: white;
+        box-shadow: 0 20px 40px rgba(54, 85, 54, 0.15);
+    }
+
+    .project-content {
+        padding: 30px;
+    }
+
+    .tag {
+        background: rgb(181, 205, 145);
+        color: white;
+        padding: 5px 12px;
+        border-radius: 50px;
+        font-size: 12px;
+        font-weight: bold;
+        text-transform: uppercase;
+    }
+
+    h3 {
+        margin: 15px 0;
+        color: rgb(54, 85, 54);
+        font-size: 24px;
+    }
+
+    .project-content p {
+        color: #555;
+        line-height: 1.6;
+        font-size: 15px;
+        margin-bottom: 20px;
+    }
+
+    .tech-stack {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-bottom: 25px;
+    }
+
+    .tech-stack span {
+        font-size: 12px;
+        background: rgba(54, 85, 54, 0.1);
+        color: rgb(54, 85, 54);
+        padding: 4px 10px;
+        border-radius: 4px;
+        font-weight: 500;
+    }
+
+    .btn {
+        display: inline-block;
+        text-decoration: none;
+        background: rgb(54, 85, 54);
+        color: white;
+        padding: 10px 25px;
+        border-radius: 8px;
+        font-weight: 600;
+        transition: background 0.3s;
+    }
+
+    .btn:hover {
+        background: rgb(34, 55, 34);
+    }
+</style>
+</head>
+<body>
+
+    <section class="projects-section">
+        <h2>Featured Projects</h2>
+        <p class="subtitle">A showcase of my recent work in full-stack development and software engineering.</p>
+
+        <div class="projects-grid">
+            
+            <div class="project-card">
+                <div class="project-content">
+                    <span class="tag">Full-Stack</span>
+                    <h3>Intelligent Parent Eye</h3>
+                    <p>A secure monitoring system designed to bridge the gap between parents and children. Features a dual-account registration flow and real-time dashboard connectivity.</p>
+                    <div class="tech-stack">
+                        <span>Node.js</span> <span>React</span> <span>MongoDB</span> <span>Socket.io</span>
+                    </div>
+                    <a href="#" class="btn">View Project</a>
+                </div>
+            </div>
+
+            <div class="project-card">
+                <div class="project-content">
+                    <span class="tag">Frontend</span>
+                    <h3>Netflix UI Clone</h3>
+                    <p>A high-fidelity replica of the Netflix interface. Focuses on cinematic UI design, dynamic movie fetching via APIs, and a fully responsive layout.</p>
+                    <div class="tech-stack">
+                        <span>React</span> <span>Tailwind CSS</span> <span>TMDB API</span> <span>Firebase</span>
+                    </div>
+                    <a href="#" class="btn">Live Demo</a>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+</body>
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+        const projectCards = document.querySelectorAll('.project-card');
+
+        // 1. Initial State: Hide cards and move them down slightly
+        projectCards.forEach(card => {
+            card.style.opacity = '0';
+            card.style.transform = 'translateY(30px)';
+            card.style.transition = 'all 0.8s cubic-bezier(0.2, 0.8, 0.2, 1)';
+        });
+
+        // 2. Intersection Observer: Trigger animation when cards enter the screen
+        const observerOptions = {
+            threshold: 0.2 // Trigger when 20% of the card is visible
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach((entry, index) => {
+                if (entry.isIntersecting) {
+                    // Add a slight delay for each card (staggered effect)
+                    setTimeout(() => {
+                        entry.target.style.opacity = '1';
+                        entry.target.style.transform = 'translateY(0)';
+                    }, index * 200);
+                    
+                    // Stop observing once the animation is done
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        projectCards.forEach(card => {
+            observer.observe(card);
+        });
+
+        // 3. Dynamic Hover Effect: Subtle tilt (Optional)
+        projectCards.forEach(card => {
+            card.addEventListener('mousemove', (e) => {
+                const rect = card.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+                
+                // Calculate rotation based on mouse position
+                const centerX = rect.width / 2;
+                const centerY = rect.height / 2;
+                const rotateX = (y - centerY) / 20;
+                const rotateY = (centerX - x) / 20;
+
+                card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-10px)`;
+            });
+
+            card.addEventListener('mouseleave', () => {
+                card.style.transform = 'perspective(1000px) rotateX(0) rotateY(0) translateY(0)';
+            });
+        });
+    });
+</script>
+</html>

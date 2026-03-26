@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Page</title>
+    <style>
+        
+        body{
+            background-color: rgb(224, 239, 220);
+        }
+        h2{
+            text-align:left;
+            color: rgb(54, 85, 54);
+            padding:30px;
+            margin:26px;
+            font-size: 50px;
+        }
+        .tools{
+            display: grid;
+            grid-row: 2 /2;
+            gap: 20px;
+            justify-content: center;
+            align-items: center;
+        }
+        .tools h3{
+            color: rgb(82, 97, 69);
+            font-size: 32px;
+            font-weight: 600px;
+        }
+        p{
+            text-align:center;
+            color:rgb(98, 141, 87);
+            font-size: 20px;
+            margin:20px;
+            padding:10px;
+            
+        }
+        .frontbox,.backbox, .database, .version{
+            border:1px solid rgb(181, 205, 145);
+            padding:10px;
+            margin:10px;
+            justify-content: center;
+            align-items:center;
+            display:flex;
+            border-radius: 16px;
+            
+        }
+        h4{
+            color:rgb(101, 130, 75);
+            font-size: larger;
+            font-weight: 600;
+        }
+        
+
+        </style>
+</head>
+<body>
+    <h2>About Us</h2>
+    <p>Welcome to our company! We are dedicated to providing the best services to our customers.</p>
+    <p style="color: rgb(177, 199, 171);">I am a Full-Stack Developer and Software Engineering student with a passion for building scalable, end-to-end web applications. My expertise lies in bridging the gap between complex backend logic and high-fidelity frontend design, ensuring every project is as secure and performant as it is visually engaging.</p>
+    <div class="tools">
+        <h3>Tools & Technologies</h3>
+    <div class="frontbox">
+        <h4><strong>Frontend: </strong></h4>
+        <p>Html5, Css3, JavaScript, React,Tailwind Css</p>
+
+    </div>
+    <div class="backbox">
+        <h4><strong>Backend: </strong></h4>
+        <p>Node.js, Express.js</p>
+    </div>
+    <div class="database">
+        <h4><strong>Database: </strong></h4>
+        <p>MongoDB, PostgreSQL</p>
+    </div>
+    <div class="version">
+        <h4><strong>Version Control: </strong></h4>
+        <p>Git , Github</p>
+    </div>
+    </div>
+
+</body>
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+    const boxes = document.querySelectorAll('.frontbox, .backbox, .database, .version');
+    
+    boxes.forEach((box, index) => {
+        // Initial state
+        box.style.opacity = '0';
+        box.style.transform = 'translateY(20px)';
+        
+        // Staggered fade-in effect
+        setTimeout(() => {
+            box.style.transition = 'all 0.6s ease';
+            box.style.opacity = '1';
+            box.style.transform = 'translateY(0)';
+        }, index * 200); 
+    });
+});
+</script>
+</html>
